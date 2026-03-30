@@ -1,0 +1,181 @@
+import java.util.ArrayList;
+
+class Funcionario {
+
+    protected String nome;
+    protected String telefone;
+    protected String senha;
+
+    public Funcionario(String nome, String telefone, String senha) {
+        this.nome = nome;
+        this.telefone = telefone;
+        this.senha = senha;
+    }
+
+    public void acessar() {
+        System.out.println("Funcionário acessando sistema...");
+    }
+}
+
+class Medico extends Funcionario {
+
+    private String crm;
+    private String especialidade;
+
+    public Medico(String nome, String telefone, String senha, String crm, String especialidade) {
+        super(nome, telefone, senha);
+        this.crm = crm;
+        this.especialidade = especialidade;
+    }
+
+    @Override
+    public void acessar() {
+        System.out.println("Médico " + nome + " acessando prontuários...");
+    }
+
+    public void diagnosticar() {
+        System.out.println("Médico diagnosticando paciente...");
+    }
+}
+
+class Recepcionista extends Funcionario {
+
+    private String cpf;
+
+    public Recepcionista(String nome, String telefone, String senha, String cpf) {
+        super(nome, telefone, senha);
+        this.cpf = cpf;
+    }
+
+    @Override
+    public void acessar() {
+        System.out.println("Recepcionista " + nome + " acessando agenda...");
+    }
+
+    public void cadastrarPaciente(Paciente p) {
+        System.out.println("Recepcionista cadastrou paciente: " + p.getNome());
+    }
+
+    public void marcarConsulta() {
+        System.out.println("Consulta marcada pela recepcionista.");
+    }
+}
+
+class Paciente {
+
+    private String nome;
+    private String cpf;
+    private String telefone;
+    private String genero;
+    private int idade;
+
+    public Paciente(String nome, String cpf, String telefone, String genero, int idade) {
+        this.nome = nome;
+        this.cpf = cpf;
+        this.telefone = telefone;
+        this.genero = genero;
+        this.idade = idade;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+}
+
+class Procedimento {
+
+    protected String descritivo;
+
+    public Procedimento(String descritivo) {
+        this.descritivo = descritivo;
+    }
+
+    public void executar() {
+        System.out.println("Executando procedimento genérico...");
+    }
+}
+
+class Receita extends Procedimento {
+
+    public Receita(String descritivo) {
+        super(descritivo);
+    }
+
+    @Override
+    public void executar() {
+        System.out.println("Prescrevendo medicamento: " + descritivo);
+    }
+}
+
+class Exame extends Procedimento {
+
+    public Exame(String descritivo) {
+        super(descritivo);
+    }
+
+    @Override
+    public void executar() {
+        System.out.println("Solicitando exame: " + descritivo);
+    }
+}
+
+class Consulta {
+
+    private ArrayList<Procedimento> procedimentos = new ArrayList<>();
+
+    public void adicionarProcedimento(Procedimento p) {
+        procedimentos.add(p);
+    }
+
+    public void marcar() {
+        System.out.println("Consulta marcada.");
+    }
+
+    public void cancelar() {
+        System.out.println("Consulta cancelada.");
+    }
+
+    public void consultar() {
+        System.out.println("Consultando dados da consulta...");
+    }
+
+    public void realizar() {
+        System.out.println("Realizando consulta...");
+        for (Procedimento p : procedimentos) {
+            p.executar();
+        }
+    }
+
+    public void atualizar() {
+        System.out.println("Atualizando consulta...");
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Funcionario f1 = new Medico("Dr. João", "9999", "123", "CRM1", "Cardio");
+        Funcionario f2 = new Recepcionista("Maria", "8888", "abc", "123");
+
+        f1.acessar();
+        f2.acessar();
+
+        Paciente p = new Paciente("João", "123", "9999", "M", 25);
+
+        Recepcionista r = new Recepcionista("Maria", "8888", "abc", "123");
+        r.cadastrarPaciente(p);
+        r.marcarConsulta();
+
+        Consulta c = new Consulta();
+        c.marcar();
+
+        Procedimento r1 = new Receita("Paracetamol");
+        Procedimento e1 = new Exame("Exame de sangue");
+
+        c.adicionarProcedimento(r1);
+        c.adicionarProcedimento(e1);
+
+        c.realizar();
+    }
+}
